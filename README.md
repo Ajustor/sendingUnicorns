@@ -195,3 +195,10 @@ curl -fsSL https://ajustor.github.io/sendingUnicorns/install.sh | sh           #
 ```powershell
 irm https://ajustor.github.io/sendingUnicorns/install.ps1 | iex                # Windows
 ```
+
+Sous Linux et macOS, `install.sh` place `sendingUnicorns` dans `~/.local/bin` et
+ajoute ce dossier au `PATH` du shell (bash, zsh, fish) s'il le faut
+(`NO_MODIFY_PATH=1` pour s'en passer). L'AppImage et l'app macOS font de même à
+chaque lancement : un lien `sendingUnicorns` dans `~/.local/bin` (ou
+`/usr/local/bin` sur macOS). Les binaires Linux demandent la glibc 2.35 ou plus
+récente (Ubuntu 22.04+, Debian 12+).

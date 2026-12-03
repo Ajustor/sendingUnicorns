@@ -78,6 +78,9 @@ raw-window-handle = "0.6"
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "0.18"
 
+[dev-dependencies]
+tempfile.workspace = true
+
 [build-dependencies]
 # Embeds assets/icon.ico in the Windows executable (see build.rs).
 winresource = "0.1"

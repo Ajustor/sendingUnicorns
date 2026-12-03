@@ -4,6 +4,24 @@ Toutes les évolutions notables de sendingUnicorns. Format :
 [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions
 [SemVer](https://semver.org/lang/fr/).
 
+## [Unreleased]
+
+### Ajouté
+
+- L'AppImage (et l'app macOS) ajoute la commande `sendingUnicorns` au `PATH` à chaque
+  lancement : un lien dans `~/.local/bin` (ou `/usr/local/bin` sur macOS),
+  ajouté au fichier de démarrage du shell (bash, zsh, fish) s'il le faut.
+- `install.sh` ajoute lui-même `~/.local/bin` au `PATH` (bash, zsh, fish) au
+  lieu d'afficher la ligne à copier ; `NO_MODIFY_PATH=1` s'en passe.
+
+### Corrigé
+
+- Linux : l'AppImage et le binaire seul démarrent de nouveau. Compilés sur la
+  dernière Ubuntu, ils exigeaient une glibc trop récente (« version
+  `GLIBC_2.43' not found ») ; ils le sont maintenant sur Ubuntu 22.04 et
+  tournent sur toute distribution avec la glibc 2.35 ou plus récente (Ubuntu
+  22.04+, Debian 12+, Fedora 36+…). La release vérifie ce plafond.
+
 ## [0.3.0] - 2026-11-17
 
 Réécriture complète, avec les méthodes des autres logiciels de la suite
