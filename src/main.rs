@@ -8,6 +8,7 @@
 #![windows_subsystem = "windows"]
 
 mod bootstrap;
+mod cli_link;
 mod ui;
 
 use updater::AppInfo;
@@ -47,6 +48,8 @@ fn main() -> eframe::Result<()> {
         _ => {}
     }
     updater::cleanup_stale_staging(&APP);
+    // The .app / AppImage puts `sendingUnicorns` on the PATH.
+    cli_link::install_in_background();
 
     let viewport = egui::ViewportBuilder::default()
         .with_title(ui::APP_NAME)
